@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}친구 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-lg-4">
+      <h2 class="h5 mb-3">친구 목록</h2>
+      {% if friendships %}
+        <ul class="list-group mb-4">
+          {% for fr in friendships %}
+            {% if fr.from_user == user %}
+              {% with other=fr.to_user %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <span>{{ other.username }}</span>
+                  <span class="badge text-bg-success">친구</span>
+                </li>
+              {% endwith %}
+            {% else %}
+              {% with other=fr.from_user %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  <span>{{ other.username }}</span>
+                  <span class="badge text-bg-success">친구</span>
+                </li>
+              {% endwith %}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">아직 친구가 없습니다.</p>
+      {% endif %}
+
+      <h2 class="h6 mt-4">보낸 요청</h2>
+      {% if outgoing_requests %}
+        <ul class="list-group mb-3">
+          {% for fr in outgoing_requests %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>{{ fr.to_user.username }}</span>
+              <span class="badge text-bg-secondary">대기중</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted small">보낸 친구 요청이 없습니다.</p>
+      {% endif %}
+
+      <h2 class="h6 mt-4">받은 요청</h2>
+      {% if incoming_requests %}
+        <ul class="list-group mb-3">
+          {% for fr in incoming_requests %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>{{ fr.from_user.username }}</span>
+              <div>
+                <a href="{% url 'habits:respond_friend_request' fr.id 'accept' %}" class="btn btn-sm btn-success me-1">수락</a>
+                <a href="{% url 'habits:respond_friend_request' fr.id 'reject' %}" class="btn btn-sm btn-outline-secondary">거절</a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted small">받은 친구 요청이 없습니다.</p>
+      {% endif %}
+    </div>
+
+    <div class="col-lg-8">
+      <h2 class="h5 mb-3">사용자 검색</h2>
+      <form method="post" class="row gy-2 gx-2 align-items-center mb-3">
+        {% csrf_token %}
+        <div class="col-sm-8">
+          {{ form.query }}
+        </div>
+        <div class="col-sm-4 text-sm-start text-end">
+          <button type="submit" class="btn btn-primary">검색</button>
+        </div>
+      </form>
+
+      {% if results is not None %}
+        {% if results %}
+          <ul class="list-group">
+            {% for u in results %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>{{ u.username }}</span>
+                <a href="{% url 'habits:send_friend_request' u.id %}" class="btn btn-sm btn-outline-primary">
+                  친구 요청
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">검색 결과가 없습니다.</p>
+        {% endif %}
+      {% else %}
+        <p class="text-muted small">아이디 또는 이메일로 친구를 찾아보세요.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

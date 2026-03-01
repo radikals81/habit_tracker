@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}오늘 체크인 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">오늘 체크인</h1>
+    <span class="text-muted">{{ today }}</span>
+  </div>
+
+  {% if habit_items %}
+    <div class="list-group">
+      {% for item in habit_items %}
+        {% with habit=item.habit log=item.log %}
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h2 class="h6 mb-0">{{ habit.name }}</h2>
+              {% if log and log.status == "done" %}
+                <span class="badge text-bg-success">오늘 완료</span>
+              {% elif log and log.status == "missed" %}
+                <span class="badge text-bg-danger">실패</span>
+              {% endif %}
+            </div>
+            <form method="post" class="d-flex flex-wrap gap-2 align-items-center">
+              {% csrf_token %}
+              <input type="hidden" name="habit_id" value="{{ habit.id }}">
+              <input type="hidden" name="status" value="done">
+              <button type="submit" class="btn btn-sm btn-success me-2">
+                완료로 표시
+              </button>
+            </form>
+          </div>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card shadow-sm">
+      <div class="card-body text-center text-muted">
+        아직 활성화된 습관이 없습니다.<br>
+        먼저 <a href="{% url 'habits:habit_list' %}">나의 습관</a>에서 습관을 추가해 보세요.
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+

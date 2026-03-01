@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}대시보드 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h1 class="h5 mb-2">{{ user.username }}님의 오늘</h1>
+          <p class="text-muted mb-1">오늘 날짜: {{ today }}</p>
+          <p class="mb-0 small text-muted">
+            상단 메뉴에서 <strong>나의 습관</strong>을 관리하고,
+            <strong>오늘 체크인</strong>에서 일일 체크를 할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h6 mb-3">습관 요약</h2>
+          {% if stats %}
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>습관</th>
+                    <th class="text-center">오늘</th>
+                    <th class="text-center">스트릭</th>
+                    <th class="text-center">성공률</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in stats %}
+                    <tr>
+                      <td>{{ item.habit.name }}</td>
+                      <td class="text-center">
+                        {% if item.habit.id in done_habit_ids %}
+                          <span class="badge text-bg-success">완료</span>
+                        {% else %}
+                          <span class="badge text-bg-secondary">미완료</span>
+                        {% endif %}
+                      </td>
+                      <td class="text-center">
+                        {% if item.current_streak %}
+                          {{ item.current_streak }}일
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                      <td class="text-center">
+                        {% if item.success_rate is not None %}
+                          {{ item.success_rate }}%
+                        {% else %}
+                          -
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <p class="text-muted mb-0">
+              아직 등록된 습관이 없습니다. <a href="{% url 'habits:habit_list' %}">나의 습관</a>에서
+              첫 번째 습관을 만들어 보세요.
+            </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

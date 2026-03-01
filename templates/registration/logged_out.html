@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}로그아웃 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-6 mx-auto">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h1 class="h4 mb-3">로그아웃 되었습니다.</h1>
+          <p class="text-muted mb-4">언제든지 다시 돌아와서 습관을 이어가세요.</p>
+          <a href="{% url 'login' %}" class="btn btn-primary">다시 로그인</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% if habit %}
+  {% block title %}습관 수정 · 습관 트랙커{% endblock %}
+{% else %}
+  {% block title %}새 습관 추가 · 습관 트랙커{% endblock %}
+{% endif %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-6 mx-auto">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-3">
+            {% if habit %}습관 수정{% else %}새 습관 추가{% endif %}
+          </h1>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                  <div class="form-text">{{ field.help_text|safe }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                  <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+              {% for error in form.non_field_errors %}
+                <div class="text-danger small mb-2">{{ error }}</div>
+              {% endfor %}
+            {% endif %}
+            <div class="d-flex justify-content-between">
+              <a href="{% url 'habits:habit_list' %}" class="btn btn-outline-secondary">목록으로</a>
+              <button type="submit" class="btn btn-primary">
+                {% if habit %}저장{% else %}추가{% endif %}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

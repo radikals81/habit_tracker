@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}나의 습관 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">나의 습관</h1>
+    <a href="{% url 'habits:habit_create' %}" class="btn btn-primary btn-sm">새 습관 추가</a>
+  </div>
+
+  {% if habits %}
+    <div class="list-group">
+      {% for habit in habits %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <h2 class="h6 mb-1">
+              {{ habit.name }}
+              {% if not habit.is_active %}
+                <span class="badge text-bg-secondary ms-1">비활성</span>
+              {% endif %}
+            </h2>
+            {% if habit.description %}
+              <p class="mb-1 small text-muted">{{ habit.description }}</p>
+            {% endif %}
+            <p class="mb-0 small text-muted">
+              시작일: {{ habit.start_date }} · 빈도: {{ habit.get_frequency_display }}
+            </p>
+          </div>
+          <div class="text-end">
+            <a href="{% url 'habits:habit_update' habit.pk %}" class="btn btn-outline-secondary btn-sm">수정</a>
+            <a href="{% url 'habits:habit_delete' habit.pk %}" class="btn btn-outline-danger btn-sm">삭제</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card shadow-sm">
+      <div class="card-body text-center text-muted">
+        아직 등록한 습관이 없습니다.<br>
+        상단의 <strong>새 습관 추가</strong> 버튼을 눌러 첫 습관을 만들어 보세요.
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+

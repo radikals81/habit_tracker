@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}회원가입 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-6 mx-auto">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h4 mb-3">회원가입</h1>
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                  <div class="form-text">{{ field.help_text|safe }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                  <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+              {% for error in form.non_field_errors %}
+                <div class="text-danger small mb-2">{{ error }}</div>
+              {% endfor %}
+            {% endif %}
+            <button type="submit" class="btn btn-primary w-100">가입하기</button>
+          </form>
+          <p class="mt-3 mb-0 text-muted">
+            이미 계정이 있으신가요?
+            <a href="{% url 'login' %}">로그인</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

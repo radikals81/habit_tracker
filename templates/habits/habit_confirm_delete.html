@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}습관 삭제 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-md-6 mx-auto">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h1 class="h5 mb-3">습관 삭제</h1>
+          <p class="mb-4">
+            정말로 <strong>{{ habit.name }}</strong> 습관을 삭제하시겠습니까?<br>
+            이 작업은 되돌릴 수 없습니다.
+          </p>
+          <form method="post">
+            {% csrf_token %}
+            <div class="d-flex justify-content-between">
+              <a href="{% url 'habits:habit_list' %}" class="btn btn-outline-secondary">취소</a>
+              <button type="submit" class="btn btn-danger">삭제하기</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

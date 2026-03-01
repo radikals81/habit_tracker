@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}피드 · 습관 트랙커{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <h1 class="h4 mb-3">친구 활동 피드</h1>
+      {% if items %}
+        <ul class="list-group">
+          {% for item in items %}
+            <li class="list-group-item">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <strong>{{ item.actor.username }}</strong>
+                  {% if item.verb == "created_habit" %}
+                    님이 새 습관
+                    {% if item.habit %}<strong>{{ item.habit.name }}</strong>{% else %}하나{% endif %}
+                    을(를) 만들었습니다.
+                  {% elif item.verb == "checked_in" %}
+                    님이
+                    {% if item.habit %}<strong>{{ item.habit.name }}</strong>{% else %}어떤 습관{% endif %}
+                    을(를) 완료했습니다.
+                  {% endif %}
+                </div>
+                <small class="text-muted">{{ item.created_at|date:"m/d H:i" }}</small>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="card shadow-sm">
+          <div class="card-body text-muted text-center">
+            아직 친구들의 활동이 없습니다.<br>
+            먼저 <a href="{% url 'habits:friends' %}">친구</a>를 추가해 보세요.
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+
